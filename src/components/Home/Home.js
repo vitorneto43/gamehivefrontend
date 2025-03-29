@@ -6,18 +6,39 @@ import styles from './Home.module.css';
 function Home() {
   const [games, setGames] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [termoBusca, setTermoBusca] = useState('');
   const { auth } = useContext(AuthContext);
 
   const fetchGames = async () => {
+    setLoading(true);
     try {
       const res = await fetch('https://game-hive.onrender.com/games');
       if (!res.ok) throw new Error('Erro ao buscar jogos');
 
       const data = await res.json();
-      console.log('Games recebidos da API:', data); // 👈 Verifica se veio algo aqui
       setGames(data);
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const buscarJogos = async () => {
+    if (!termoBusca.trim()) {
+      fetchGames(); // Se o campo estiver vazio, mostra todos os jogos
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch(`https://game-hive.onrender.com/games/search?q=${encodeURIComponent(termoBusca)}`);
+      if (!res.ok) throw new Error('Erro ao buscar jogos');
+
+      const data = await res.json();
+      setGames(data);
+    } catch (err) {
+      console.error('Erro na busca:', err);
     } finally {
       setLoading(false);
     }
@@ -31,12 +52,23 @@ function Home() {
     <div className={styles.container}>
       <h2 className={styles.title}>Vitrine de Games 🎮</h2>
 
+      <div className={styles.searchBar}>
+        <input
+          type="text"
+          placeholder="🔍 Pesquisar jogos por título..."
+          value={termoBusca}
+          onChange={(e) => setTermoBusca(e.target.value)}
+          className={styles.searchInput}
+        />
+        <button onClick={buscarJogos} className={styles.searchButton}>Buscar</button>
+      </div>
+
       {loading ? (
         <p>Carregando jogos...</p>
       ) : (
         <div className={styles.grid}>
           {games.length === 0 ? (
-            <p>🚀 Nenhum jogo publicado ainda!</p>
+            <p>🚀 Nenhum jogo encontrado!</p>
           ) : (
             games.map((game) => (
               <GameCard key={game._id} game={game} auth={auth} />

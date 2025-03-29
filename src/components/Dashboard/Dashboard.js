@@ -2,6 +2,7 @@ import React, { useEffect, useState, useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
 import UploadGameForm from '../UploadGameForm/UploadGameForm';
 import EditGameForm from '../EditGameForm/EditGameForm';
+import DadosBancariosForm from '../DadosBancariosForm/DadosBancariosForm';
 import styles from './Dashboard.module.css';
 
 const API_URL = 'https://game-hive.onrender.com';
@@ -148,6 +149,10 @@ function Dashboard() {
           </table>
         </>
       )}
+        <hr style={{ margin: '40px 0' }} />
+        <h3>💳 Dados Bancários para Repasse</h3>
+        <DadosBancariosForm />
+
     </div>
   );
 }

@@ -49,7 +49,7 @@ function Home() {
   }, []);
 
   return (
-    <div className={styles.container}
+    <div className={styles.container}>
       <h2 className={styles.title}>Vitrine de Games 🎮</h2>
       <img
         src="/ChatGPT Image 29 de mar. de 2025, 21_04_50.png"

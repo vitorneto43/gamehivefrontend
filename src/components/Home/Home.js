@@ -49,20 +49,13 @@ function Home() {
   }, []);
 
   return (
-    <div className={styles.container}>
-      <img
-          src="/assets/ChatGPT Image 29 de mar. de 2025, 21_04_50.png"
-          alt="Receba 90% das vendas"
-          style={{
-            width: '100%',
-            maxHeight: '250px',
-            objectFit: 'cover',
-            borderRadius: '10px',
-            marginBottom: '20px'
-          }}
-        />
-
+    <div className={styles.container}
       <h2 className={styles.title}>Vitrine de Games 🎮</h2>
+      <img
+        src="/ChatGPT Image 29 de mar. de 2025, 21_04_50.png"
+        alt="Ganhe 90% por venda no Game Hive"
+        style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', borderRadius: '12px', marginBottom: '20px' }}
+      />
 
       <div className={styles.searchBar}>
         <input

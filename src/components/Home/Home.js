@@ -54,8 +54,15 @@ function Home() {
       <img
         src="/ChatGPT Image 29 de mar. de 2025, 21_04_50.png"
         alt="Ganhe 90% por venda no Game Hive"
-        style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', borderRadius: '12px', marginBottom: '20px' }}
+        style={{
+          width: '100%',
+          height: 'auto', // Altura automática para manter a proporção
+          objectFit: 'contain', // Não corta a imagem
+          borderRadius: '12px',
+          marginBottom: '20px'
+        }}
       />
+
 
       <div className={styles.searchBar}>
         <input

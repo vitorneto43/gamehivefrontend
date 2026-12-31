@@ -9,7 +9,7 @@
     { "source": "/", "destination": "/api/pagina" },
     { "source": "/jogo/:s", "destination": "/api/pagina?s=:s" },
     { "source": "/sitemap.xml", "destination": "/api/pagina?mapa=1" },
-    { "source": "/:tela(jogos|publicar|meus-jogos|termos)", "destination": "/api/pagina?tela=:tela" }
+    { "source": "/:tela(jogos|publicar|meus-jogos|termos|jogar|ranking|favoritos|estudios|desafio)", "destination": "/api/pagina?tela=:tela" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }, { "key": "X-Frame-Options", "value": "SAMEORIGIN" }] }

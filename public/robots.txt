@@ -1,3 +1,4 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Disallow: /meus-jogos
+Disallow: /api/
+Sitemap: https://gamehivefrontend.vercel.app/sitemap.xml
